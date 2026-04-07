@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LingoLearn - Language Mastery</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Top Navigation Area -->
+        <header class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-earth-americas"></i> LingoLearn
+            </div>
+            <div class="user-progress">
+                <div class="streak-counter" title="Daily Streak">
+                    <i class="fa-solid fa-fire icon-fire"></i> <span id="streak-count">5</span>
+                </div>
+                <div class="xp-counter" title="Total XP">
+                    <i class="fa-solid fa-bolt icon-bolt"></i> <span id="xp-count">350</span> XP
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- View 1: Categories / Home Dashboard -->
+            <section id="view-home" class="view section-active">
+                <div class="hero-header">
+                    <h2>Choose a Lesson</h2>
+                    <p>What would you like to learn today?</p>
+                </div>
+
+                <div class="categories-grid">
+                    <div class="category-card" data-category="basics">
+                        <div class="cat-icon bg-blue"><i class="fa-solid fa-hand-wave"></i></div>
+                        <div class="cat-info">
+                            <h3>Basics</h3>
+                            <p>Greetings, Yes/No, Basic polite words.</p>
+                        </div>
+                        <div class="progress-ring">
+                            <!-- SVG Progress Ring can be added here or simple percentage -->
+                            <span class="pct">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="category-card" data-category="numbers">
+                        <div class="cat-icon bg-green"><i class="fa-solid fa-1"></i></div>
+                        <div class="cat-info">
+                            <h3>Numbers</h3>
+                            <p>Count from 1 to 10 and beyond.</p>
+                        </div>
+                        <div class="progress-ring"><span class="pct">0%</span></div>
+                    </div>
+
+                    <div class="category-card" data-category="colors">
+                        <div class="cat-icon bg-purple"><i class="fa-solid fa-palette"></i></div>
+                        <div class="cat-info">
+                            <h3>Colors</h3>
+                            <p>Red, Blue, Green, Yellow, etc.</p>
+                        </div>
+                        <div class="progress-ring"><span class="pct">0%</span></div>
+                    </div>
+
+                    <div class="category-card locked" data-category="food">
+                        <div class="cat-icon bg-gray"><i class="fa-solid fa-utensils"></i></div>
+                        <div class="cat-info">
+                            <h3>Food <i class="fa-solid fa-lock"></i></h3>
+                            <p>Unlock by completing Basics.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View 2: Lesson Mode (Flashcards) -->
+            <section id="view-lesson" class="view section-hidden">
+                <header class="lesson-header">
+                    <button class="btn-icon btn-back" aria-label="Go Back"><i
+                            class="fa-solid fa-arrow-left"></i></button>
+                    <h2 id="lesson-title">Lesson: Basics</h2>
+                    <div class="lesson-progress-bar">
+                        <div class="progress-fill" id="lesson-progress-fill"></div>
+                    </div>
+                </header>
+
+                <div class="flashcard-area">
+                    <div class="lang-card" id="lang-card">
+                        <div class="lang-card-inner">
+                            <div class="lang-card-front">
+                                <span class="badge">Target Language</span>
+                                <h1 class="target-word" id="target-word">Hola</h1>
+                                <button class="btn-audio" onclick="playAudio('target-word')"
+                                    title="Play Pronunciation"><i class="fa-solid fa-volume-high"></i></button>
+                            </div>
+                            <div class="lang-card-back">
+                                <span class="badge badge-outline">Translation</span>
+                                <h1 class="translation-word" id="translation-word">Hello</h1>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="helper-text">Click the card to reveal translation</p>
+                </div>
+
+                <div class="lesson-controls">
+                    <button class="btn btn-secondary" id="btn-lesson-prev" disabled>Previous</button>
+                    <button class="btn btn-primary" id="btn-lesson-next">Next Word</button>
+                    <button class="btn btn-success hidden" id="btn-start-quiz">Start Quiz!</button>
+                </div>
+            </section>
+
+            <!-- View 3: Practice Quiz -->
+            <section id="view-quiz" class="view section-hidden">
+                <header class="lesson-header">
+                    <button class="btn-icon btn-back" aria-label="End Quiz"><i class="fa-solid fa-xmark"></i></button>
+                    <h2>Practice Quiz</h2>
+                    <div class="quiz-lives">
+                        <i class="fa-solid fa-heart text-red"></i>
+                        <i class="fa-solid fa-heart text-red"></i>
+                        <i class="fa-solid fa-heart text-red"></i>
+                    </div>
+                </header>
+
+                <div class="quiz-container">
+                    <h3 class="quiz-question">What is the translation for "<span id="quiz-target-word"
+                            class="highlight">Hola</span>"?</h3>
+
+                    <div class="quiz-options" id="quiz-options">
+                        <!-- Options injected by JS -->
+                        <button class="quiz-option">Goodbye</button>
+                        <button class="quiz-option">Hello</button>
+                        <button class="quiz-option">Please</button>
+                        <button class="quiz-option">Thanks</button>
+                    </div>
+                </div>
+
+                <div class="quiz-feedback hidden" id="quiz-feedback">
+                    <div class="feedback-content">
+                        <div class="feedback-icon" id="feedback-icon"><i class="fa-solid fa-check"></i></div>
+                        <div class="feedback-text">
+                            <h4 id="feedback-title">Correct!</h4>
+                            <p id="feedback-msg">Good job.</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-continue" id="btn-quiz-continue">Continue</button>
+                </div>
+            </section>
+
+            <!-- View 4: Results -->
+            <section id="view-results" class="view section-hidden">
+                <div class="results-container">
+                    <div class="results-icon"><i class="fa-solid fa-trophy"></i></div>
+                    <h2>Lesson Complete!</h2>
+                    <p>You've successfully finished this practice session.</p>
+
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <span class="stat-num text-green" id="result-score">100%</span>
+                            <span class="stat-label">Score</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-num text-blue" id="result-xp">+50</span>
+                            <span class="stat-label">XP Gained</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-large" id="btn-return-home">Return to Home</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Hidden audio element for TTS synthesis -->
+    <div id="tts-container" style="display:none;"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
